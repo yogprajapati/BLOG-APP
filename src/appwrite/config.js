@@ -9,23 +9,29 @@ export class DatabaseService{
 
     constructor(){
         this.client
-        .setEndpoint(conf.appwriteUrl)
-        .setProject(conf.appwriteprojectid)
-        this.databases = new Databases(this.client)
-        this.bucket = new Storage(this.client)
+            .setEndpoint(conf.appwriteUrl)
+            .setProject(conf.appwriteprojectid)
+                this.databases = new Databases(this.client)
+                this.bucket = new Storage(this.client)
     }
 
     async CreatePost({title,slug,content,featuredImage,status,userId}){
+        
         try {
-            return await this.databases.createDocument(conf.appwritedatabaseid,conf.appwritecollectionid,slug,{
+            const post =  await this.databases.createDocument(conf.appwritedatabaseid,conf.appwritecollectionid,slug,{
                 title,
                 content,
                 featuredImage,
                 status,
-                userId
+                userId,
             })
+
+            console.log("Create post",post);
+            
+            return post
         } catch (error) {
-            throw error;
+            // throw error;
+            console.log("Error in create post",error);    
         }
     }
 
@@ -54,8 +60,8 @@ export class DatabaseService{
 
     async getPost(slug) {
         try {
-            await this.databases.getDocument(conf.appwritedatabaseid,conf.appwritecollectionid,slug)
-            return true
+          return await this.databases.getDocument(conf.appwritedatabaseid,conf.appwritecollectionid,slug)
+          
        } catch (error) {
            throw error;
            return false
@@ -64,8 +70,7 @@ export class DatabaseService{
 
     async getPosts(quries = [Query.equal("status","active")]){
         try {
-            await this.databases.listDocuments(conf.appwritedatabaseid,conf.appwritecollectionid,quries,)
-            return true
+           return await this.databases.listDocuments(conf.appwritedatabaseid,conf.appwritecollectionid,quries)
        } catch (error) {
            throw error;
            return false
@@ -73,8 +78,9 @@ export class DatabaseService{
     }
 
     async FileUpload(file){
+        console.log("UNDER FILE UPLOAD",file);
         try {
-           return await this.bucket.createFile(conf.appwritebucketid,ID.unique,file)
+           return await this.bucket.createFile(conf.appwritebucketid,ID.unique(),file)
         } catch (error) {
             throw error;
             return false
@@ -90,6 +96,8 @@ export class DatabaseService{
     }
 
     getFilePreview(FileId){
+        console.log("FileID Under FUNC",FileId);
+        
         return this.bucket.getFilePreview(conf.appwritebucketid,FileId)
     }
 }

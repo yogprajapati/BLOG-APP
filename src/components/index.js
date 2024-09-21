@@ -2,5 +2,11 @@ import Button from './Button'
 import Select from './Select'
 import Input from './Input'
 import Logo from './Logo'
-
-export {Button,Select,Input,Logo}
+import Signup from './Signup'
+import Login from './Login.'
+import RTE from './RTE'
+import PostCard from './PostCard'
+import Container from './container/Container'
+import PostForm from './PostForm/PostForm'
+import AuthLayout from './AuthLayout'
+export {Button,Select,Input,Logo,Signup,Login,RTE,PostCard,Container,PostForm,AuthLayout}

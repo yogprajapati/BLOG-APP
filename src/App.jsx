@@ -4,8 +4,8 @@ import authService from './appwrite/auth'
 import {login,logout} from './store/authslice'
 import Footer from './components/Footer/Footer'
 import Header from './components/Header/Header'
-import { BrowserRouter } from 'react-router-dom';
 import {ScaleLoader} from 'react-spinners'
+import { Outlet } from 'react-router-dom'
 function App() {
 
   const [loading,setloading] = useState(true)
@@ -15,8 +15,7 @@ function App() {
     authService.getCurrentUser().then((userData) => {
       if(userData){
         dispatch(login({userData}))
-      }
-      else{
+      }else{
         dispatch(logout())
       }
     })
@@ -27,12 +26,15 @@ function App() {
   },[])
   
   return !loading ?
-  <BrowserRouter>
+  <>
   {/* <div>
   </div> */}
   <Header/>
+  <main>
+  <Outlet/>
+  </main>
   <Footer/>
-  </BrowserRouter>
+  </>
   : <>
   <div className='flex justify-center mt-80 text-blue-600'>
   <ScaleLoader />

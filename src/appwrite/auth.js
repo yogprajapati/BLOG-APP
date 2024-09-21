@@ -1,4 +1,4 @@
-import conf from '../conf/conf.js'
+import conf from '../conf/conf'
 import { Client, Account, ID } from "appwrite";
 
 export class AuthService {
@@ -13,10 +13,10 @@ export class AuthService {
         this.account = new Account(this.client)
     }
 
-    async createAccount({ email, name, password }) {
+    async createAccount({ email, password, name }) {
         try {
-            const userAccount = this.account.create(ID.unique(), email, name, password)
-
+            const userAccount = await this.account.create(ID.unique(), email, password, name)
+            console.log("USER ACC DETAILS",userAccount);
             if (userAccount) {
                 return this.login({email,password})
             }
@@ -24,7 +24,8 @@ export class AuthService {
                 return userAccount
             }
         } catch (error) {
-            throw error;
+            console.log("Error in create account",error);
+            
         }
     }
 
@@ -34,7 +35,7 @@ export class AuthService {
                 email,password
             )
         } catch (error) {
-            throw error;
+            console.log("Error in login ",error);
         }
     }
 

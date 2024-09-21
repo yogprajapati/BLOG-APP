@@ -7,7 +7,7 @@ function PostCard({
 }) {
     return (  
         <>
-        <Link to={`/post/${id}`}>
+        <Link to={`/post/${$id}`}>
         <div className='w-full rounded-xl bg-gray-100 p-4'>
             <div className="w-full justify-center mb-4" >
             <img src={databaseService.getFilePreview(featuredImage)} className='rounded-xl' alt="POST"/>
