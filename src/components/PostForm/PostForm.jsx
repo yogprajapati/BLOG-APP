@@ -6,15 +6,16 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 
-function PostForm({Post}) {
-
+function PostForm({post}) {
+    console.log(post);
+    
     const {register,handleSubmit,control,setValue,watch,getValues} = useForm({
         
         defaultValues:{
-            title: Post ? Post.title : '',
-            slug: Post ? Post.slug : '',
-            content: Post ? Post.content : '',
-            status: Post ? Post.status : 'active',
+            title: post ? post.title : '',
+            slug: post ? post.slug : '',
+            content: post ? post.content : '',
+            status: post ? post.status : 'active',
         }
     })
     const navigate = useNavigate()
@@ -22,19 +23,19 @@ function PostForm({Post}) {
     const UserData = useSelector((State) => State.userData)
 
     
-    console.log(Post);
+    console.log(post);
     const submit = async (data) => {
         // Update exist post
-        if(Post){
+        if(post){
             
            const file =  data.image[0] ? databaseService.FileUpload(data.image[0]) : null
 
         //    Deleting Last File 
            if(file){
-            databaseService.DeleteFile(Post.featuredImage)
+            databaseService.DeleteFile(post.featuredImage)
            }
 
-           const DbPost = await databaseService.UpdatePost(Post.$id,{...data,featuredImage: file ? file.$id : undefined,
+           const DbPost = await databaseService.UpdatePost(post.$id,{...data,featuredImage: file ? file.$id : undefined,
             
            })
            if (DbPost){
@@ -113,13 +114,13 @@ function PostForm({Post}) {
                     type="file"
                     className="mb-4"
                     accept="image/png, image/jpg, image/jpeg, image/gif"
-                    {...register("image", { required: !Post })}
+                    {...register("image", { required: !post })}
                 />
-                {Post && (
+                {post && (
                     <div className="w-full mb-4">
                         <img
-                            src={databaseService.getFilePreview(Post.featuredImage)}
-                            alt={Post.title}
+                            src={databaseService.getFilePreview(post.featuredImage)}
+                            alt={post.title}
                             className="rounded-lg"
                         />
                     </div>
@@ -130,8 +131,8 @@ function PostForm({Post}) {
                     className="mb-4"
                     {...register("status", { required: true })}
                 />
-                <Button type="submit" bgColor={Post ? "bg-green-500" : undefined} className="w-full">
-                    {Post ? "Update" : "Submit"}
+                <Button type="submit" bgColor={post ? "bg-green-500" : undefined} className="w-full">
+                    {post ? "Update" : "Submit"}
                 </Button>
             </div>
         </form>

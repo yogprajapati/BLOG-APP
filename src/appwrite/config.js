@@ -98,7 +98,9 @@ export class DatabaseService{
     getFilePreview(FileId){
         console.log("FileID Under FUNC",FileId);
         
-        return this.bucket.getFilePreview(conf.appwritebucketid,FileId)
+        return this.bucket.getFilePreview(conf.appwritebucketid,FileId
+            
+        )
     }
 }
 
